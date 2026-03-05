@@ -1,0 +1,1 @@
+/usr/bin/c++ -g CMakeFiles/program2metody.dir/main.cpp.o -o program2metody 
