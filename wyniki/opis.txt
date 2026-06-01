@@ -1,0 +1,15 @@
+Rownanie: U_t = D U_xx, D=1, x in [0,1], tmax=0.5
+Warunek poczatkowy: sin(pi*x), warunki brzegowe: U(0,t)=U(1,t)=0
+Rozwiazanie analityczne: exp(-pi^2*D*t)*sin(pi*x)
+
+Zaimplementowane warianty: Laasonen i Crank-Nicolson, kazdy rozwiazywany przez LU macierzy pelnej oraz algorytm Thomasa.
+Dla metod posrednich dobrano dt tak, aby lambda bylo mozliwie bliskie 1 i aby ostatni krok trafil dokladnie w tmax.
+Wykres bledu wzgledem h powinien dac okolo rzad 2 dla Cranka-Nicolsona przy tym przykladzie, bo dt=O(h^2), oraz okolo rzad 2 dla Laasonena mimo formalnego pierwszego rzedu w czasie, poniewaz blad czasowy O(dt)=O(h^2).
+Zmiany bledu w czasie wynikaja z tlumienia amplitudy rozwiazania oraz z akumulacji bledu dyskretyzacji; dla duzych czasow samo rozwiazanie staje sie bardzo male.
+
+Pliki:
+- error_vs_h.csv: dane do wykresu bledu koncowego od h
+- profiles.csv: profile numeryczne i analityczne dla kilku czasow
+- error_time.csv: blad maksymalny w czasie dla wariantu Crank-Nicolson + Thomas, N=500
+- best_solution.csv: rozwiazanie, wartosc analityczna i blad dla t=tmax
+- plot_*.gp: skrypty gnuplot
